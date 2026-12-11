@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(
-    const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Cómic Finder'))),
-    ),
-  );
+import 'app.dart';
+import 'injection.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final dependencies = await buildDependencies();
+  runApp(ComicFinderApp(dependencies: dependencies));
 }
